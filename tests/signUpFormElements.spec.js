@@ -10,4 +10,11 @@ test('`Sign up` form elements presence', async ({ page }) => {
   6. Assert that the input field 'Password' is visible
   7. Assert that the button 'Sign up' is visible
   */
+ await page.goto('https://conduit.mate.academy/user/register');
+ expect(page.getByRole('heading',{name:'Sign up'})).toBeVisible();
+ expect(page.getByRole('link',{name:'Have an account?'})).toBeVisible();
+ expect(page.getByPlaceholder('Username')).toBeVisible();
+ expect(page.getByPlaceholder('Email')).toBeVisible();
+ expect(page.getByPlaceholder('Password')).toBeVisible();
+ expect(page.getByRole('button',{name:'Sign up'})).toBeVisible();
 });
